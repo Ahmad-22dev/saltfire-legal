@@ -74,7 +74,12 @@ server keeps, for your Online Captain:</p>
     moderation;</li>
   <li><strong>Google Play purchase verification records</strong> (<code>iap_receipts</code>): the Google Play <code>purchase_token</code>,
     <code>product_id</code> (Pearl pack), <code>pearls_granted</code>, verification mode, and verification timestamp so every real-money
-    purchase pays out exactly once and cannot be replayed.</li>
+    purchase pays out exactly once and cannot be replayed;</li>
+  <li><strong>anonymous crash &amp; diagnostic logs</strong> (<code>diagnostics</code>): when online, the app may send
+    anonymous error diagnostics (<code>app_version</code>, <code>os_name</code>, <code>device_model</code>, active
+    <code>scene</code>, error <code>category</code>, and a redacted error <code>message</code>) to Saltfire's own server
+    strictly to fix bugs and improve stability. All auth tokens and email patterns are stripped before logging, no
+    personal identity or third-party crash SDK is used, and diagnostic rows are automatically purged after 30 days.</li>
 </ul>
 <p>The server also sees the internet address you connect from, as every server does. It uses it only to hold back
 abuse (for example too many new captains from one address) and does not store it with your Online Captain.</p>
